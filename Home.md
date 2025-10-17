@@ -1,3 +1,5 @@
+# Ambience Mini Wiki
+
 Ambience Mini adds a custom music engine to Minecraft that allows you to play custom music based on the state of the player, world, game, etc. On this wiki, you will find three key pages:
 
 - [A guide to installing and setting up the mod](installation)
