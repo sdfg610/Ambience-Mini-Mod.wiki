@@ -187,7 +187,7 @@ The `interrupt`\-keyword signals that whenever the condition that follows holds,
 The `++` operator is "combine playlists". The `==` operator is just standard equality. The `~~` operator is "approximate string equality" and while this is currently implemented as `s1 ~~ s2 => s1.contains(s2)`, I may make it smarter in the future. The operators `&&` and `||` (not shown in example) are just logical and/or.
 
 
-## Events
+## Events and Properties
 
 | Event              | Supported AM versions | Description |
 | ------------------ | ------------------ | ----------- |
@@ -222,10 +222,6 @@ The `++` operator is "combine playlists". The `==` operator is just standard equ
 | `@pig`             | $\geq$`2.0.0`      | Active while the player is riding a pig. | 
 | `@elytra`          | $\geq$`2.1.0`      | Active while the player is flying using an elytra. | 
 | `@boss_fight`      | $\geq$`2.0.0`      | Active while fighting any boss (ender dragon, the wither, a raid, etc.), which is when a big health-bar is visible at the top of the screen. | 
-
-
-## Properties
-
 
 | Property           | Supported AM versions | Description |
 | ------------------ | ------------------ | ----------- |
