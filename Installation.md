@@ -8,7 +8,7 @@ The code block below shows the files used by this mod. The mod should only be in
 
 The `.minecraft/ambience_music` folder contains the music-configuration file called `music_config.txt` as well as a `music`-folder containing all the custom music that Ambience Mini should be able to play. 
 
-You can [download a sample music pack here](https://mega.nz/file/LsIWEBLT#L6xcYYOD5d6MgFwChcY5Y2X9611nnqorZ-snqAZKzmc) containing a pre-built `ambience_music`-folder. For a guide on how to create or modify music packs, as well as detailed information about features and supported audio formats, see [this page](Music-packs).
+You can [download a sample music pack here](https://mega.nz/file/6hJCCZ4I#bhtnEC1H694CAXmpz9nM7rahRNnVppciML81M92Or3w) containing a pre-built `ambience_music`-folder. For a guide on how to create or modify music packs, as well as detailed information about features and supported audio formats, see [this page](Music-packs).
 
 ```
 - .minecraft
