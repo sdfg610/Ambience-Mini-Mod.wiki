@@ -33,7 +33,7 @@ The table below outlines which versions of Ambience Mini support which audio for
 
 ## Example `music_config.txt`
 
-The code-block below shows an example `music_config.txt`-file (a full description of the configuration file syntax can be found at the bottom of this page). The configuration file from the [sample music pack](https://mega.nz/file/LsIWEBLT#L6xcYYOD5d6MgFwChcY5Y2X9611nnqorZ-snqAZKzmc) is slightly bigger, but also has slightly more diverse cases/checks.
+The code-block below shows an example `music_config.txt`-file (a full description of the configuration file syntax can be found at the bottom of this page). The configuration file from the [sample music pack](https://mega.nz/file/6hJCCZ4I#bhtnEC1H694CAXmpz9nM7rahRNnVppciML81M92Or3w) is slightly bigger, but also has slightly more diverse cases/checks.
 
 In the first half of the file, you define playlists where elements are simply strings containing the names of files located in the `.minecraft/ambience_music/music`\-folder or a sub-folder thereof as described in the previous section.
 
