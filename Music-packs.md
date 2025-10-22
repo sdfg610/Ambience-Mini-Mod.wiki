@@ -1,7 +1,12 @@
 # Music packs
-A music pack consists of an `ambience_music`-folder that has 1) a `music`-folder containing all the music files that Ambience Mini should be able to play and 2) a `music_config.txt`-file containing descriptions of "playlists" and the rules for when to play music from which playlists.
 
-This page explains --------------------
+This page explains how to setup the `ambience_mini` music pack folder, how to write a music configuration file, and the exact capabilities of the Ambience Mini music engine.
+
+For information about debugging music packs and troubleshooting other problems, see the [Troubleshooting page](https://github.com/sdfg610/Ambience-Mini-Mod/wiki/Troubleshooting).
+
+
+## The structure of a music pack
+A music pack consists of an `ambience_music`-folder that has 1) a `music`-folder containing all the music files that Ambience Mini should be able to play and 2) a `music_config.txt`-file containing descriptions of "playlists" and the rules for when to play music from which playlists.
 
 ```
 - ambience_music   // <-- the root folder of a music pack.
@@ -13,9 +18,6 @@ This page explains --------------------
     - MusicN.mp3
   - music_config.txt
 ```
-
-## Debugging
-Currently, errors in your configuration file or music-file setup will be printed to the Minecraft logs. The custom music engine only starts if there are no configuration errors, so if the normal Minecraft music starts playing, that means there was an error somewhere. In the future, I plan to make a debugger for Ambience configurations so you can check for errors and test it out beforehand.
 
 
 ## The music files
