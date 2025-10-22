@@ -4,6 +4,7 @@ Ambience Mini adds a custom music engine to Minecraft that allows you to play cu
 
 - [A guide to installing and setting up the mod](Installation)
 - [A guide to creating/modifying music packs](Music-packs)
+- [A guide to debugging music packs and troubleshooting problems with the mod](Troubleshooting)
 
 Note that, by default, the Ambience Mini music player ignores the master volume setting in Minecraft since the music tends to become way too silent compared to other sounds and it was way easier to just disconnect the music from the master volume than to adjust everything else. This behavior can be changed in the `ambience_mini-client.toml` configuration file.
 
