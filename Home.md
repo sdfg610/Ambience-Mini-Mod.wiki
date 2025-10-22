@@ -6,3 +6,11 @@ Ambience Mini adds a custom music engine to Minecraft that allows you to play cu
 - [A guide to creating/modifying music packs](Music-packs)
 
 Note that, by default, the Ambience Mini music player ignores the master volume setting in Minecraft since the music tends to become way too silent compared to other sounds and it was way easier to just disconnect the music from the master volume than to adjust everything else. This behavior can be changed in the `ambience_mini-client.toml` configuration file.
+
+
+## Key bindings
+There are currently three key-bindings in Ambience Mini:
+
+- Reload [default: P] : Restart the music engine and reload the music-pack configuration.
+- Change music [default: Page Up] : Stop the currently playing music and pick another soundtrack.
+- Show cave score [default: Page Down] : Show the [cave score (see the property)](https://github.com/sdfg610/Ambience-Mini-Mod/wiki/Music-packs#events-and-properties) at the player's current location. Mostly used for debugging.
