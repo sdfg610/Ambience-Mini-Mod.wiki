@@ -11,6 +11,6 @@ Note that, by default, the Ambience Mini music player ignores the master volume 
 ## Key bindings
 There are currently three key-bindings in Ambience Mini:
 
-- Reload [default: P] : Restart the music engine and reload the music-pack configuration.
-- Change music [default: Page Up] : Stop the currently playing music and pick another soundtrack.
-- Show cave score [default: Page Down] : Show the [cave score (see the property)](https://github.com/sdfg610/Ambience-Mini-Mod/wiki/Music-packs#events-and-properties) at the player's current location. Mostly used for debugging.
+- Reload _[default: P]_ : Restart the music engine and reload the music-pack configuration.
+- Change music _[default: Page Up]_ : Stop the currently playing music and pick another soundtrack.
+- Show cave score _[default: Page Down]_ : Show the [cave score (see the property)](https://github.com/sdfg610/Ambience-Mini-Mod/wiki/Music-packs#events-and-properties) at the player's current location. Mostly used for debugging.
