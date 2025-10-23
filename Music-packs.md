@@ -27,10 +27,10 @@ Just put all your music files into the `music` folder or sub-folders thereof, e.
 
 The table below outlines which versions of Ambience Mini support which audio formats. 
 
-| Format | Supported AM versions |
-| ------ | --------------------- |
-| `MP3`  | $\geq$`2.0.0`         |
-| `FLAC` | $\geq$`2.1.0`         |
+| Format | Supported AM versions | Code library used                             |
+| ------ | --------------------- | --------------------------------------------- |
+| `MP3`  | $\geq$`2.0.0`         | [jLayer](https://github.com/umjammer/jlayer)  |
+| `FLAC` | $\geq$`2.1.0`         | [jFlac](https://github.com/nguillaumin/jflac) |
 
 
 ## Example `music_config.txt`
