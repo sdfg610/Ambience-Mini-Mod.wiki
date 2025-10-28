@@ -246,6 +246,8 @@ The `++` operator is "combine playlists". The `==` operator is just standard equ
 
 The code block below describes how a valid configuration file must look. A configuration (`Conf`) consists of either a playlist-entry followed by more configurations or a schedule (`Shed`). This means a configuration must consist of zero or more playlists followed by a schedule. The square brackets \[...\] mean "optional" where curly-brackets {...} means zero-to-many. Normal parentheses (...) is a group that must show up exactly once. The pipe | means "or".
 
+The "<" operator only exists in Ambience Mini 2.1.0 and up. 
+
 ```
 Conf = { "playlist" IDENT '=' Play ';' } Shed 
 .
@@ -266,7 +268,9 @@ Shed = "play" [ "instant" ] Play ';'
 
 Expr = ExprEq { ( "&&" | "||" ) ExprEq } .
 
-ExprEq = ExprTerm { ( "==" | "~~" ) ExprTerm } .
+ExprEq = ExprRel { ( "==" | "~~" ) ExprRel } .
+
+ExprRel = ExprTerm ( "<" ExprTerm ) .
 
 ExprTerm = IDENT | INT | FLOAT | STRING | "true" | "false"
          | '@' IDENT | '$' IDENT | '(' Expr ')'
