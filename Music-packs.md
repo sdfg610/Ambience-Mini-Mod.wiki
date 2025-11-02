@@ -189,8 +189,9 @@ The `interrupt`\-keyword signals that whenever the condition that follows holds,
 The `++` operator is "combine playlists". The `==` operator is just standard equality. The `~~` operator is "approximate string equality" and while this is currently implemented as `s1 ~~ s2 => s1.contains(s2)`, I may make it smarter in the future. The operators `&&` and `||` (not shown in example) are just logical and/or.
 
 
-## Events and Properties
+## Events
 
+### Global events
 | Event              | Supported AM versions | Description |
 | ------------------ | ------------------ | ----------- |
 | `@main_menu`       | $\geq$`2.0.0`      | Active while on the Minecraft title screen. |
@@ -199,32 +200,62 @@ The `++` operator is "combine playlists". The `==` operator is just standard equ
 | `@paused`          | $\geq$`2.1.0`      | Active while the pause-screen is opened in a non-LAN single-player world. I.e., when the game fully stops while the pause-screen is open. | 
 | `@in_game`         | $\geq$`2.0.0`      | Active when the player is currently in a loaded world. | 
 | `@credits`         | $\geq$`2.0.0`      | Active while on the credits screen shown after defeating the Ender Dragon and leaving The End through the portal. | 
+
+### Time events
+| Event              | Supported AM versions | Description |
+| ------------------ | ------------------ | ----------- |
 | `@day`             | $\geq$`2.0.0`      | Active when the player cannot sleep in a bed (based on time only). <br/>Note: this event can be active at the same time as `@dusk` or `@dawn`. | 
 | `@dawn`            | $\geq$`2.0.0`      | Active for the first few minutes after night-time. | 
 | `@dusk`            | $\geq$`2.0.0`      | Active for the last few minutes before night-time. | 
 | `@night`           | $\geq$`2.0.0`      | Active when the player is allowed to sleep in bed (based on time only). |
+
+### Weather events
+| Event              | Supported AM versions | Description |
+| ------------------ | ------------------ | ----------- |
 | `@downfall`        | $\geq$`2.0.0`      | Active when it is raining or snowing. | 
 | `@rain`            | $\geq$`2.0.0`      | Active when it is raining (can only happen in non-cold biomes). | 
 | `@snow`            | $\geq$`2.0.0`      | Active when it is snowing (can only happen in cold biomes). | 
 | `@thunder`         | $\geq$`2.0.0`      | Active when there is a thunderstorm. | 
+
+### Special location events
+| Event              | Supported AM versions | Description |
+| ------------------ | ------------------ | ----------- |
 | `@village`         | $\geq$`2.0.0`      | Active when the player is near three or more villagers (configurable in mod-config since 2.1.0). | 
 | `@ranch`           | $\geq$`2.0.0`      | Active when the player is near 15 or more animals (configurable in mod-config since 2.1.0). | 
+
+### Elevation events (2.0.0 only)
+| Event              | Supported AM versions | Description |
+| ------------------ | ------------------ | ----------- |
 | `@under_deepslate` | $=$`2.0.0`       | Active while the player's Y-coordinate is less than 0. <br/>NOTE: From 2.1.0, use the `$elevation`-property instead. | 
 | `@underground`     | $=$`2.0.0`         | Active while the the current biome is "underground type" or when the player's Y-coordinate is less than 60 and the sky is not visible above the player and no sky-light reaches the player. <br/>NOTE: From 2.1.0, use the `$cave_score`-property instead. | 
 | `@high_up`         | $=$`2.0.0`         | Active while the player's Y-coordinate is above 150. <br/>NOTE: From 2.1.0, use the `$elevation`-property instead. | 
+
+### Player state events
+| Event              | Supported AM versions | Description |
+| ------------------ | ------------------ | ----------- |
 | `@under_water`     | $\geq$`2.0.0`      | Active while the player is fully submerged under water. | 
 | `@in_lava`         | $\geq$`2.1.0`      | Active while the player is touching lava. | 
 | `@dead`            | $\geq$`2.0.0`      | Active while the death-screen is visible. | 
 | `@sleeping`        | $\geq$`2.0.0`      | Active while the player is sleeping in a bed or similar. | 
 | `@fishing`         | $\geq$`2.0.0`      | Active while the player has thrown a fishing hook into water. Will stay active for four seconds (configurable since 2.1.0) after reeling in the hook or until the player starts moving. | 
+
+### Mount-like events
+| Event              | Supported AM versions | Description |
+| ------------------ | ------------------ | ----------- |
 | `@minecart`        | $\geq$`2.0.0`      | Active while the player is in a minecart. | 
 | `@boat`            | $\geq$`2.0.0`      | Active while the player is in a boat. | 
 | `@horse`           | $\geq$`2.0.0`      | Active while the player is riding a horse. | 
 | `@donkey`          | $\geq$`2.0.0`      | Active while the player is riding a donkey. | 
 | `@pig`             | $\geq$`2.0.0`      | Active while the player is riding a pig. | 
 | `@elytra`          | $\geq$`2.1.0`      | Active while the player is flying using an elytra. | 
+
+### Combat events
+| Event              | Supported AM versions | Description |
+| ------------------ | ------------------ | ----------- |
 | `@boss_fight`      | $\geq$`2.0.0`      | Active while fighting any boss (ender dragon, the wither, a raid, etc.), which is when a big health-bar is visible at the top of the screen. | 
 
+
+## Properties
 | Property           | Supported AM versions | Description |
 | ------------------ | ------------------ | ----------- |
 | `@dimension`       | $\geq$`2.0.0`      | The name/id of the player's current dimension. Can also be found in the F3-menu as shown in the image below. <br/>Examples: `minecraft:overworld`, `minecraft:the_end`, `minecraft:the_nether`. | 
