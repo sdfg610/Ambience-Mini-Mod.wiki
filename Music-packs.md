@@ -35,7 +35,7 @@ The table below outlines which versions of Ambience Mini support which audio for
 
 ## Example `music_config.txt`
 
-The code-block below shows an example `music_config.txt`-file (a full description of the configuration file syntax can be found at the bottom of this page). The configuration file from the [sample music pack](https://mega.nz/file/6hJCCZ4I#bhtnEC1H694CAXmpz9nM7rahRNnVppciML81M92Or3w) is slightly bigger, but also has slightly more diverse cases/checks.
+The code-block below shows an example `music_config.txt`-file (a full description of the configuration file syntax can be found at the bottom of this page). The configuration file from the sample music packs available from the [installation and configuration page](https://github.com/sdfg610/Ambience-Mini-Mod/wiki/Installation) is slightly bigger, but also has slightly more diverse cases/checks.
 
 In the first half of the file, you define playlists where elements are simply strings containing the names of files located in the `.minecraft/ambience_music/music`\-folder or a sub-folder thereof as described in the previous section.
 
@@ -132,6 +132,11 @@ playlist wither = [ "Wither.mp3" ];
 
 playlist unknown_boss = ender_dragon ++ wither;
 
+playlist in_combat = [
+  "Combat 1.mp3",
+  "Combat 2.mp3"
+];
+
 // ----------------------------------------
 // Schedule
 begin
@@ -151,6 +156,7 @@ begin
 
       default play unknown_boss;
     end
+    when ( @in_combat ) play in_combat; 
 
     when ( $dimension == "minecraft:the_nether" ) play the_nether;
     when ( $dimension == "minecraft:the_end" ) play the_end;
@@ -252,21 +258,33 @@ The `++` operator is "combine playlists". The `==` operator is just standard equ
 ### Combat events
 | Event              | Supported AM versions | Description |
 | ------------------ | ------------------ | ----------- |
+| `@in_combat`       | $\geq$`2.2.0`      | Active while fighting any mob that is hostile to the player (more precise if mod is installed on server). | 
 | `@boss_fight`      | $\geq$`2.0.0`      | Active while fighting any boss (ender dragon, the wither, a raid, etc.), which is when a big health-bar is visible at the top of the screen. | 
 
 
 ## Properties
+
+### World properties
 | Property           | Supported AM versions | Description |
 | ------------------ | ------------------ | ----------- |
 | `@dimension`       | $\geq$`2.0.0`      | The name/id of the player's current dimension. Can also be found in the F3-menu as shown in the image below. <br/>Examples: `minecraft:overworld`, `minecraft:the_end`, `minecraft:the_nether`. | 
 | `@biome`           | $\geq$`2.0.0`      | The name/id of the player's current biome. Can also be found in the F3-menu as shown in the image below. <br/>Examples: `minecraft:forest`, `minecraft:plains`. | 
 | `@time`            | $\geq$`2.0.0`      | The current time of day in the range `[0 ; 23999]`. <br/>Examples: `0` (when day starts), `13000` (when night starts). | 
+
+### Player properties
+| Property           | Supported AM versions | Description |
+| ------------------ | ------------------ | ----------- |
 | `@vehicle`         | $\geq$`2.0.0`      | The name/id of whatever the player is currently riding. <br/>Examples: `""`, `"minecraft:boat"`, `"minecraft:minecart"`, `"minecraft:horse"`. | 
 | `@elevation`       | $\geq$`2.0.0`      | The current Y-coordinate (elevation) of the player. <br/>Examples: `-50`, `0`, `42`. | 
-| `@boss`            | $\geq$`2.0.0`      | The name/id of the currently active boss (if any). <br/>Examples: `""`, `"minecraft:ender_dragon"`, `"minecraft:wither"`, `"minecraft:raid"`. | 
 | `@health`          | $\geq$`2.1.0`      | The current health points of the player. <br/>Examples: `7`, `9`, `13`. | 
 | `@max_health`      | $\geq$`2.1.0`      | The current maximum health points of the player. <br/>Examples: `20`, `30`. | 
 | `@cave_score`      | $\geq$`2.1.0`      | A decimal score between `-1.0` (outside or above ground) and `+1.0` (underground or in a cave) based on the surrounding types of blocks and lighting (natural and artificial). | 
+
+### Combat properties
+| Property           | Supported AM versions | Description |
+| ------------------ | ------------------ | ----------- |
+| `@combatant_count` | $\geq$`2.2.0`      | The number of monsters currently fighting the player (more precise if mod is installed on server). | 
+| `@boss`            | $\geq$`2.0.0`      | The name of the currently active boss (if any). <br/>Examples: `""`, `"ender_dragon"`, `"wither"`, `"raid"`.<br/>NOTE: Use the approximate string comparison operator (`~~`) when testing on the boss name since I extract it from the translation key used to show the name in the boos health bar and there is other content in the key apart from the boss name (see for example the example music config file above on this page). | 
 
 **Image showing where to find dimension and biome ID:**
 
