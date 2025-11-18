@@ -88,6 +88,11 @@ playlist default_night = day_and_night ++ [
   "Night 2.mp3"
 ];
 
+playlist ocean_or_beach_biome = [
+    "Ocean 1.mp3",
+    "Ocean 2.mp3"
+];
+
 playlist village = [
   "Village 1.mp3",
   "Village 2.mp3"
@@ -177,6 +182,9 @@ begin
 
       when ( @village ) play village;
 
+      when ( any tag in $biome_tags where (tag ~~ "is_beach" || tag ~~ "is_ocean") end )
+        play ocean_or_beach_biome;
+
       when ( @day ) play default_day;
       when ( @night ) play default_night;
     end
@@ -194,8 +202,11 @@ The `interrupt`\-keyword signals that whenever the condition that follows holds,
 
 The `++` operator is "combine playlists". The `==` operator is just standard equality. The `~~` operator is "approximate string equality" and while this is currently implemented as `s1 ~~ s2 => s1.contains(s2)`, I may make it smarter in the future. The operators `&&` and `||` (not shown in example) are just logical and/or.
 
+The `any NAME in LIST where CONDITION end` operator checks whether the `CONDITION` holds for `any` element which we call `NAME` in some `LIST`. Near the bottom in the example config file above, we check if any `tag` in the list of `$biome_tags` is the `is_beach` or `is_ocean` tag. You can also make an all-variant (`all NAME in LIST where CONDITION end`) wherein all elements in the list must satisfy the condition.
+
 
 ## Events
+Note that all events are boolean (true/false) values.
 
 ### Global events
 | Event              | Supported AM versions | Description |
@@ -265,37 +276,38 @@ The `++` operator is "combine playlists". The `==` operator is just standard equ
 ## Properties
 
 ### World properties
-| Property           | Supported AM versions | Description |
-| ------------------ | ------------------ | ----------- |
-| `@dimension`       | $\geq$`2.0.0`      | The name/id of the player's current dimension. Can also be found in the F3-menu as shown in the image below. <br/>Examples: `minecraft:overworld`, `minecraft:the_end`, `minecraft:the_nether`. | 
-| `@biome`           | $\geq$`2.0.0`      | The name/id of the player's current biome. Can also be found in the F3-menu as shown in the image below. <br/>Examples: `minecraft:forest`, `minecraft:plains`. | 
-| `@time`            | $\geq$`2.0.0`      | The current time of day in the range `[0 ; 23999]`. <br/>Examples: `0` (when day starts), `13000` (when night starts). | 
+| Property           | Supported AM versions | Type | Description |
+| ------------------ | ------------------ | -------------- | ----------- |
+| `$dimension`       | $\geq$`2.0.0`      | Text           | The name/id of the player's current dimension. Can also be found in the F3-menu as shown in the image below. <br/>Examples: `minecraft:overworld`, `minecraft:the_end`, `minecraft:the_nether`. | 
+| `$biome`           | $\geq$`2.0.0`      | Text           | The name/id of the player's current biome. Can also be found in the F3-menu as shown in the image below. <br/>Examples: `minecraft:forest`, `minecraft:plains` . | 
+| `$biome_tags`      | $\geq$`2.3.0`      | List of Text   | The list of all tags of the current biome. <br/>Example: `[ "minecraft:is_cold", "minecraft:is_snowy" ]`. | 
+| `$time`            | $\geq$`2.0.0`      | Whole number   | The current time of day in the range `[0 ; 23999]`. <br/>Examples: `0` (when day starts), `13000` (when night starts). | 
+| `$cave_score`      | $\geq$`2.1.0`      | Decimal number | A decimal score between `-1.0` (outside or above ground) and `+1.0` (underground or in a cave) based on the surrounding types of blocks and lighting (natural and artificial). | 
 
 ### Player properties
-| Property           | Supported AM versions | Description |
-| ------------------ | ------------------ | ----------- |
-| `@vehicle`         | $\geq$`2.0.0`      | The name/id of whatever the player is currently riding. <br/>Examples: `""`, `"minecraft:boat"`, `"minecraft:minecart"`, `"minecraft:horse"`. | 
-| `@elevation`       | $\geq$`2.0.0`      | The current Y-coordinate (elevation) of the player. <br/>Examples: `-50`, `0`, `42`. | 
-| `@health`          | $\geq$`2.1.0`      | The current health points of the player. <br/>Examples: `7`, `9`, `13`. | 
-| `@max_health`      | $\geq$`2.1.0`      | The current maximum health points of the player. <br/>Examples: `20`, `30`. | 
-| `@cave_score`      | $\geq$`2.1.0`      | A decimal score between `-1.0` (outside or above ground) and `+1.0` (underground or in a cave) based on the surrounding types of blocks and lighting (natural and artificial). | 
+| Property           | Supported AM versions | Type | Description |
+| ------------------ | ------------------ | -------------- | ----------- |
+| `$vehicle`         | $\geq$`2.0.0`      | Text           | The name/id of whatever the player is currently riding. <br/>Examples: `""`, `"minecraft:boat"`, `"minecraft:minecart"`, `"minecraft:horse"`. | 
+| `$elevation`       | $\geq$`2.0.0`      | Decimal number | The current Y-coordinate (elevation) of the player. <br/>Examples: `-50`, `0`, `42`. | 
+| `$health`          | $\geq$`2.1.0`      | Decimal number | The current health points of the player. <br/>Examples: `7`, `9`, `13`. | 
+| `$max_health`      | $\geq$`2.1.0`      | Decimal number | The current maximum health points of the player. <br/>Examples: `20`, `30`. | 
+| `$effects`         | $\geq$`2.3.0`      | List of Text   | The list of all potion/buff/debuff effects currently active on the player. <br/> Example: `[ "minecraft:regeneration", "minecraft:absorption" ]` | 
 
 ### Combat properties
-| Property           | Supported AM versions | Description |
-| ------------------ | ------------------ | ----------- |
-| `@combatant_count` | $\geq$`2.2.0`      | The number of monsters currently fighting the player (more precise if mod is installed on server). | 
-| `@boss`            | $\geq$`2.0.0`      | The name of the currently active boss (if any). <br/>Examples: `""`, `"ender_dragon"`, `"wither"`, `"raid"`.<br/>NOTE: Use the approximate string comparison operator (`~~`) when testing on the boss name since I extract it from the translation key used to show the name in the boos health bar and there is other content in the key apart from the boss name (see for example the example music config file above on this page). | 
+| Property           | Supported AM versions | Type | Description |
+| ------------------ | ------------------ | ----------- | ----------- |
+| `$combatant_count` | $\geq$`2.2.0`      | Whole number | The number of monsters currently fighting the player (more precise if mod is installed on server). | 
+| `$boss`            | $\geq$`2.0.0`      | Text         | The name of the (first) currently active boss (if any). <br/>Examples: `""`, `"ender_dragon"`, `"wither"`, `"raid"`.<br/>NOTE: Use the approximate string comparison operator (`~~`) when testing on the boss name since I extract it from the translation key used to show the name in the boos health bar and there is other content in the key apart from the boss name. | 
+| `$bosses`          | $\geq$`2.3.0`      | List of Text | The list of all currently active bosses. | 
 
 **Image showing where to find dimension and biome ID:**
 
 <img width="250" height="209" alt="Image showing where to find dimension and biome ID" src="https://github.com/user-attachments/assets/2f0762a3-de57-42d2-a4c7-8e43aef3ac9b" />
 
 
-## Configuration-file syntax
+## Configuration-file syntax (for the latest version of Ambience Mini)
 
-The code block below describes how a valid configuration file must look. A configuration (`Conf`) consists of either a playlist-entry followed by more configurations or a schedule (`Shed`). This means a configuration must consist of zero or more playlists followed by a schedule. The square brackets \[...\] mean "optional" where curly-brackets {...} means zero-to-many. Normal parentheses (...) is a group that must show up exactly once. The pipe | means "or".
-
-The "<" operator only exists in Ambience Mini 2.1.0 and up. 
+The code block below describes how a valid configuration file must look. A configuration (`Conf`) consists of a list of semicolon-separated playlist-entries followed by a schedule (`Shed`). This means a configuration must consist of zero or more playlists followed by a schedule. The square brackets \[...\] mean "optional" where curly-brackets {...} means zero-to-many. Normal parentheses (...) is a group that must show up exactly once. The pipe | means "or".
 
 ```
 Conf = { "playlist" IDENT '=' Play ';' } Shed 
@@ -322,7 +334,8 @@ ExprEq = ExprRel { ( "==" | "~~" ) ExprRel } .
 ExprRel = ExprTerm ( "<" ExprTerm ) .
 
 ExprTerm = IDENT | INT | FLOAT | STRING | "true" | "false"
-         | '@' IDENT | '$' IDENT | '(' Expr ')'
+         | '@' IDENT | '$' IDENT | '(' Expr ')' 
+         | ("any" | "all") IDENT "in" Expr "where" Expr "end"
 .
 
 IDENT  = [_a-zA-Z][_a-zA-Z0-9]*
