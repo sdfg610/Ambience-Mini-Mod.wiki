@@ -6,12 +6,13 @@ This page shows how to install, setup, and configure Ambience Mini itself with a
 
 The code block below shows the files used by this mod. To get started, you need the mod jar-file and a music pack. Mod-configuration files are auto generated. For more information on how to configure the mod, see the next section.
 
-You install the mod by putting the mod jar-file in the `.minecraft/mods`-folder (on the server and/or client). Before version 2.2.x, the mod can only be installed on the client. After version 2.2.x, the mod can optionally be installed either or both the client and server. If on both sides, the client will enjoy the most precise tracking of music events. If only client-side, tracking of certain events (currently only combat) will be slightly less precise. If only server-side, the server will not attempt to send mod-specific data packets to the client, thus allowing non-modded clients to still join the server.
+You install the mod by putting the mod jar-file in the `.minecraft/mods`-folder (on the server and/or client). Before version 2.2.0, the mod can only be installed on the client. From version 2.2.0 and onward, the mod can optionally be installed either or both the client and server. If on both sides, the client will enjoy the most precise tracking of music events. If only client-side, tracking of certain events (currently only combat) will be slightly less precise. If only server-side, the server will not attempt to send mod-specific data packets to the client, thus allowing non-modded clients to still join the server.
 
 The `.minecraft/ambience_music` folder contains the music-configuration file called `music_config.txt` as well as a `music`-folder containing all the custom music that Ambience Mini should be able to play. You can download sample music packs for different versions of Ambience Mini below, each of which contains a pre-built `ambience_music`-folder.
 
 - [Sample music pack for Ambience Mini 2.1.x](https://mega.nz/file/6hJCCZ4I#bhtnEC1H694CAXmpz9nM7rahRNnVppciML81M92Or3w)
 - [Sample music pack for Ambience Mini 2.2.x](https://mega.nz/file/m0xHnJpa#M4p68YtgpMqRZIC9Wk2YCgb__MOQQLajJ_rCslJYbkc)
+- [Sample music pack for Ambience Mini 2.3.x](https://mega.nz/file/i4ohyTQK#HF1XGDzyUp4t3DYgX_Zfdoyks24x-SBLsIMtcdNJFGg)
 
 **Client-side:**
 ```
@@ -29,7 +30,7 @@ The `.minecraft/ambience_music` folder contains the music-configuration file cal
     - AmbienceMini-McVersion-ModVersion.jar
 ```
 
-**Server-side:**
+**Server-side _(only relevant from version 2.2.0 and onward)_:**
 ```
 - server
   - mods
