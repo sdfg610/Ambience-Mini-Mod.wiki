@@ -1,12 +1,11 @@
 # Troubleshooting
 
 ## When making or modifying a music-pack
+The mod will print errors in your configuration file or music-file setup to the Minecraft logs. The custom music engine only starts if there are no configuration errors, so if the normal Minecraft music starts playing, that means there was an error somewhere. You can now also test the music-config in the web-based music-config editor called [Ambience Mini IDE](https://ambience-ide.molybdenum.me).
 
-Currently, errors in your configuration file or music-file setup will be printed to the Minecraft logs. The custom music engine only starts if there are no configuration errors, so if the normal Minecraft music starts playing, that means there was an error somewhere. In the future, I plan to make a debugger for Ambience configurations so you can check for errors and test it out beforehand.
+The first step is thus to ensure that Ambience Mini outputs the message "`Successfully loaded Ambience Mini`" to the Minecraft logs or that the Ambience Mini IDE outputs "Success!" after pressing "Check and run". If there were errors, it will either be a "syntax error" or a "semantic error":
 
-The first step is thus to ensure that Ambience Mini outputs the message "`Successfully loaded Ambience Mini`" to the Minecraft logs. If there were errors, it will either be a "syntax error" or a "semantic error":
-
-- Syntax error: you wrote an invalid character or forgot a character somewhere in the file at or very close to the line specified in the error message. Did you perhaps forget a comma (`,`) or a semi-colon (`;`)?
+- Syntax error: you wrote an invalid character or forgot a character somewhere in the file at or very close to the line specified in the error message. Did you perhaps forget a comma (`,`) or a semi-colon (`;`)? Did you misspell a keyword? E.g., `paylist` instead of `playlist`? Did you accidentally use a keyword for a variable or playlist name? E.g., calling the "The End" playlist `end`, which is a reserved keyword?
 - Semantic error: These are much more descriptive. You might have written an incorrect file-name, given a file of an unsupported file type, or tried to use an operator (e.g. `<` or `==`) between values of incompatible types.
 
 In case you are still having trouble getting the mod working, try taking a look at the list of issues below and see if these can be of help.
