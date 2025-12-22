@@ -1,8 +1,8 @@
 # Music packs
 
-This page explains how to setup the `ambience_mini` music pack folder, how to write a music configuration file, and the exact capabilities of the Ambience Mini music engine.
+This page explains how to setup the `ambience_mini` music pack folder, how to write a music configuration file, and the exact capabilities of the Ambience Mini music engine. 
 
-For information about debugging music packs and troubleshooting other problems, see the [Troubleshooting page](https://github.com/sdfg610/Ambience-Mini-Mod/wiki/Troubleshooting).
+You can now use the web-based [Ambience Mini IDE](https://ambience-ide.molybdenum.me) to create, modify, and test your music configurations. For information about debugging music packs and troubleshooting other problems, see the [Troubleshooting page](https://github.com/sdfg610/Ambience-Mini-Mod/wiki/Troubleshooting).
 
 
 ## The structure of a music pack
