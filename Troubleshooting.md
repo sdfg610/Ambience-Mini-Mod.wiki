@@ -1,7 +1,7 @@
 # Troubleshooting
 
 ## When making or modifying a music-pack
-The mod will print errors in your configuration file or music-file setup to the Minecraft logs. The custom music engine only starts if there are no configuration errors, so if the normal Minecraft music starts playing, that means there was an error somewhere. You can now also test the music-config in the web-based music-config editor called [Ambience Mini IDE](https://ambience-ide.molybdenum.me).
+The mod will print errors in your configuration file or music-file setup to the Minecraft logs. The custom music engine only starts if there are no configuration errors, so if the normal Minecraft music starts playing, that means there was an error somewhere. You can now also test the music-config in the web-based music-config editor called [Ambience Mini IDE](https://ambience-ide.molybdenum.me) (though it cannot detect whether the music files referenced in the music configuration exists or not).
 
 The first step is thus to ensure that Ambience Mini outputs the message "`Successfully loaded Ambience Mini`" to the Minecraft logs or that the Ambience Mini IDE outputs "Success!" after pressing "Check and run". If there were errors, it will either be a "syntax error" or a "semantic error":
 
