@@ -13,6 +13,7 @@ The `.minecraft/ambience_music` folder contains the music-configuration file cal
 - [Sample music pack for Ambience Mini 2.1.x](https://mega.nz/file/6hJCCZ4I#bhtnEC1H694CAXmpz9nM7rahRNnVppciML81M92Or3w)
 - [Sample music pack for Ambience Mini 2.2.x](https://mega.nz/file/m0xHnJpa#M4p68YtgpMqRZIC9Wk2YCgb__MOQQLajJ_rCslJYbkc)
 - [Sample music pack for Ambience Mini 2.3.x](https://mega.nz/file/i4ohyTQK#HF1XGDzyUp4t3DYgX_Zfdoyks24x-SBLsIMtcdNJFGg)
+- [Sample music pack for Ambience Mini 2.4.x](https://mega.nz/file/WlIxkRQR#2UUiAF2UqtqYWSAh2I0YCkKNzRrCAEBo3JiAYaGw6IY)
 
 **Client-side:**
 ```
