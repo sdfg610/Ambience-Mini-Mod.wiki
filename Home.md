@@ -22,6 +22,7 @@ NOTE: Many of these features are still young, so if you ever encounter weird beh
 | Binding            | Default Key | Supported versions | Description |
 |--------------------|-------------|--------------------|-------------|
 | Reload             | P           | $\geq$ 2.0.0       | Restart the music engine and reload the music-pack configuration. |
+| Pause/resume       | End         | $\geq$ 2.4.3       | Pauses and resumes the music.
 | Change music       | Page Up     | $\geq$ 2.0.0       | Stop the currently playing music and pick another soundtrack. |
 | Show cave score    | Page Down   | $=$ 2.2.0          | Show the [cave score (see the property)](https://github.com/sdfg610/Ambience-Mini-Mod/wiki/Music-packs#events-and-properties) at the player's current location. Mostly used for debugging.<br/>NOTE: Replaced with "Print all readings" in later versions. |
 | Print all readings | Page Down   | $\geq$ 2.3.0       | Print the current values for all supported events and properties (see the [music pack guide](Music-packs)) to the Minecraft logs. Mostly used for debugging. |
