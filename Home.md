@@ -25,7 +25,7 @@ The latest version can detect/read:
 - Whether the player is in auto-generated structures such as villages and strongholds. *(requires server support)*
 - All user-defined areas/regions the player is currently located within.
 
-*[Cave detection](Cave-Detector):* The cave detection algorithm uses the surrounding lighting and blocks to determine how likely it is that the player is in a cave or not.
+*Cave detection:* The cave detection algorithm uses the surrounding lighting and blocks to determine how likely it is that the player is in a cave or not.
 
 *[Area system](Areas):* Players can define named areas using a fully client-side-based system using key bindings and menus, even when the mod is not installed on the server. With server support, areas can be shared between players.
 
