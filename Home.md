@@ -4,11 +4,10 @@
 ## About the mod and this wiki
 Ambience Mini adds a custom music engine to Minecraft that allows you to play custom music based on the state of the player, world, game, etc. This is done by creating (or downloading a pre-made) music pack containing the music files to play and a configuration file that tells the mod how to select music.
 
-In the sidebar to the right, you can see the three sections of this wiki: "setup", "gameplay", and "other". 
+In the sidebar to the right, you can see the two sections of this wiki: "setup" and "gameplay". 
 
 - The "setup" section explains how to install and configure the mod, both with pre-made music packs as well as how to make your own music pack. For ease of development, you can use the [online music-config editor](Ambience-IDE) to create or modify your music pack configurations.
 - The "gameplay" section explains the basic key-bindings introduced by the mod such as reloading the music player or printing debug information to the logs, as well as how to use the area configuration system for setting up named areas/regions which can be used for music selection.
-- Finally, the "other" section describes some assorted topics that might be of interest to some users.
 
 
 ## Feature overview
