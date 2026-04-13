@@ -1,28 +1,35 @@
 # Ambience Mini Wiki
 
-Ambience Mini adds a custom music engine to Minecraft that allows you to play custom music based on the state of the player, world, game, etc. On this wiki, you will find three key pages:
 
-- [A guide to installing and setting up the mod](Installation)
-- [A guide to creating/modifying music packs](Music-packs)
-- [A guide to debugging music packs and troubleshooting problems with the mod](Troubleshooting)
+## About the mod and this wiki
+Ambience Mini adds a custom music engine to Minecraft that allows you to play custom music based on the state of the player, world, game, etc. This is done by creating (or downloading a pre-made) music pack containing the music files to play and a configuration file that tells the mod how to select music.
 
-Note that, by default, the Ambience Mini music player ignores the master volume setting in Minecraft since the music tends to become way too silent compared to other sounds and it was way easier to just disconnect the music from the master volume than to adjust everything else. This behavior can be changed in the `ambience_mini-client.toml` configuration file.
+In the sidebar to the right, you can see the three sections of this wiki: "setup", "gameplay", and "other". 
+
+- The "setup" section explains how to install and configure the mod, both with pre-made music packs as well as how to make your own music pack. For ease of development, you can use the [online music-config editor](Ambience-IDE) to create or modify your music pack configurations.
+- The "gameplay" section explains the basic key-bindings introduced by the mod such as reloading the music player or printing debug information to the logs, as well as how to use the area configuration system for setting up named areas/regions which can be used for music selection.
+- Finally, the "other" section describes some assorted topics that might be of interest to some users.
 
 
 ## Feature overview
-You can naturally find the exact features and capabilities of Ambience Mini on the [Installation/Configuration](Installation) and [music pack](Music-packs) pages, but here is a rough overview:
+The full capabilities of the mod are, of course, explained throughout the "setup" and "gameplay" sections, but here is a rough overview.
 
-The latest version can detect certain menus (e.g., main menu, joining, or paused), the time of day, the weather (snow, rain, and thunder), villages, ranches, caves, certain player states (e.g., sleeping, fishing, mounts, potion/(de-)buff effects, health, flying on elytra), bosses, general combat, the current dimension, the current biome, and current biome tags (e.g., "is_beach" or "is_snowy").
+The latest version can detect/read:
+- Certain open menus (main menu, joining, disconnected, credits, paused).
+- Certain world information (difficulty, dimension id, biome ids and tags).
+- The time of day (day, night, dusk, dawn).
+- The weather (rain, snow, thunder).
+- Certain player states (health, sleeping, fishing, underwater, mounts/vehicles, potion/(de-)buff effects, elytra, and more).
+- Combat state (number of fought mobs, active bosses, and whether a warden is nearby).
+- Villages and ranches by counting nearby entities.
+- Whether the player is in a cave based on the surrounding blocks and lighting.
+- Whether the player is in auto-generated structures such as villages and strongholds. *(requires server support)*
+- All user-defined areas/regions the player is currently located within.
 
-The cave detection algorithm uses the surrounding lighting and blocks to determine whether the player is in a cave or not. Similar mods have all (to my knowledge) used player elevation and other simple values to determine when the player is in a cave, resulting in inaccurate playing of cave music; this has changed.
+*[Cave detection](Cave-Detector):* The cave detection algorithm uses the surrounding lighting and blocks to determine how likely it is that the player is in a cave or not.
 
-NOTE: Many of these features are still young, so if you ever encounter weird behavior or errors, feel free to report this including instructions for reproduction if possible.
+*[Area system](Areas):* Players can define named areas using a fully client-side-based system using key bindings and menus, even when the mod is not installed on the server. With server support, areas can be shared between players.
 
-## Key bindings
-| Binding            | Default Key | Supported versions | Description |
-|--------------------|-------------|--------------------|-------------|
-| Reload             | P           | $\geq$ 2.0.0       | Restart the music engine and reload the music-pack configuration. |
-| Pause/resume       | End         | $\geq$ 2.4.3       | Pauses and resumes the music.
-| Change music       | Page Up     | $\geq$ 2.0.0       | Stop the currently playing music and pick another soundtrack. |
-| Show cave score    | Page Down   | $=$ 2.2.0          | Show the [cave score (see the property)](https://github.com/sdfg610/Ambience-Mini-Mod/wiki/Music-packs#events-and-properties) at the player's current location. Mostly used for debugging.<br/>NOTE: Replaced with "Print all readings" in later versions. |
-| Print all readings | Page Down   | $\geq$ 2.3.0       | Print the current values for all supported events and properties (see the [music pack guide](Music-packs)) to the Minecraft logs. Mostly used for debugging. |
+
+## Assistance and error reporting
+If you need help with the mod, have feature requests, or encounter any bugs, feel free to write a message on the [Ambience Mini Discord server](https://discord.gg/gUuseDTpz5). Bugs/features can also be reported/requested on GitHub using the [issues page](https://github.com/sdfg610/Ambience-Mini-Mod/issues).
