@@ -33,6 +33,7 @@ The table below shows which versions of Ambience Mini support which audio format
 | ------ | --------------------- | --------------------------------------------- |
 | `MP3`  | $\geq$`2.0.0`         | [jLayer](https://github.com/umjammer/jlayer)  |
 | `FLAC` | $\geq$`2.1.0`         | [jFlac](https://github.com/nguillaumin/jflac) |
+| `OGG`  | $\geq$`2.5.1`         | [jOrbis](https://github.com/ymnk/jorbis)      |
 
 
 ## The configuration file and the configuration language
