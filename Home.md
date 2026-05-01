@@ -22,12 +22,15 @@ The latest version can detect/read:
 - Combat state (number of fought mobs, active bosses, and whether a warden is nearby).
 - Villages and ranches by counting nearby entities.
 - Whether the player is in a cave based on the surrounding blocks and lighting.
+- All user-defined areas/regions the player is currently located within. *(some features require server support)*
 - Whether the player is in auto-generated structures such as villages and strongholds. *(requires server support)*
-- All user-defined areas/regions the player is currently located within.
+- Flags (named text/string values) stored on the server and which can be set with commands. *(requires server support)*
 
-*Cave detection:* The cave detection algorithm uses the surrounding lighting and blocks to determine how likely it is that the player is in a cave or not.
+*Cave detection:* The cave detection algorithm uses the surrounding lighting and blocks to determine how likely it is that the player is in a cave or not, allowing for much more precise detection of caves compared to other music mods which typically rely solely on ligting and/or elevation.
 
 *[Area system](Areas):* Players can define named areas using a fully client-side-based system using key bindings and menus, even when the mod is not installed on the server. With server support, areas can be shared between players.
+
+*[Flag system](Flags):* With server support, players with operator privileges can define named variables with text/string values which can be used for music selection. You can also use command blocks to update these flags.
 
 
 ## Assistance and error reporting

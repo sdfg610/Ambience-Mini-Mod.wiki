@@ -111,6 +111,13 @@ If in doubt, see the [music packs](Music-packs) page about the meaning of "Types
 | `$boss`            | $\geq$`2.0.0`      | `string`         | The name of the (first) currently active boss (if any). <br/>Examples: `""`, `"ender_dragon"`, `"wither"`, `"raid"`.<br/>NOTE: Use the approximate string comparison operator (`~~`) when testing on the boss name since I extract it from the translation key used to show the name in the boss health bar and there is other content in the key apart from the boss name. | 
 | `$bosses`          | $\geq$`2.3.0`      | `list<string>` | The list of all currently active bosses. | 
 
+### Flag properties
+| Property           | Supported AM versions | Type | Description |
+| ------------------ | ------------------ | ----------- | ----------- |
+| `$flags` | $\geq$`2.6.0` | `map<string,string>` | Gets the mapping from all currently defined flag-names to their respective values. | 
+
+****
+
 **Image showing where to find dimension and biome ID:**
 
 <img width="250" height="209" alt="Image showing where to find dimension and biome ID" src="https://github.com/user-attachments/assets/2f0762a3-de57-42d2-a4c7-8e43aef3ac9b" />

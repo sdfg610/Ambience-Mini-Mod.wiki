@@ -21,3 +21,5 @@
 :keyboard: [Basic use](Basic-use)
 
 :round_pushpin: [Area system](Areas)
+
+:triangular_flag_on_post: [Flag system](Flags)

@@ -37,6 +37,9 @@ The table below shows which versions of Ambience Mini support which audio format
 
 
 ## The configuration file and the configuration language
+
+> **_IMPORTANT:_** This section only documents the latest version of the mod. Some features may not be available in earlier versions.
+
 The configuration file, `music_config.txt`, consists of zero or more *playlists* followed by a *schedule* describing how the mod should select music to play. Below is a very simple configuration file which plays music from the playlist `main` when in the main menu and from the playlist `game` when a world is loaded.
 
 ```
@@ -55,7 +58,7 @@ The configuration file can be even simpler as seen below where the same playlist
 play [ "Music1.mp3", "Music2.mp3" ];
 ```
 
-So as you can see, the mod uses a custom made configuration language to configure the mod, and the rest of this section goes through the various features of the configuration language. For a full example of a music configuration, see the example configuration file at the bottom of this page or the sample music pack which can be downloaded from the [installation](Installation) page.
+So as you can see, the mod uses a custom made configuration language to configure the mod, and the rest of this section goes through the various features of the configuration language. For a full example of a music configuration, see the example configuration file at the bottom of this page or the sample music pack which can be downloaded from the [installation](Installation) page. You can find some technical details about the configuration language on the [Configuration language](Configuration-language) page.
 
 
 ### Playlist definitions
@@ -86,19 +89,32 @@ playlist empty = [ ];
 
 ### Command
 
-#### The `play` and  `play instant` commands
-The `play` command selects which playlist to play music from, examples of which can be seen below. Selecting the empty playlist causes no music to play at all.
+#### The `play` command
+The `play` command is used to select a playlist to play music from, and it has one required and two optional parts:
+```
+play PLAYLIST [instant] [priority NUMBER]
+```
 
-Whereas using `play` will cause the currently playing music (if any) to fade out and the new music (if any) to fade in, the `play instant` command instead cuts directly to the new music with no fade effects.
+The most basic variant is `play PLAYLIST`. If the currently played music is *not* in the playtlist, this variant causes the currently playing music to fade out and a new music (from the new playlist) to fade in. Selecting the empty playlist causes no music to play at all.
+
+You can also write `play instant PLAYLIST` which cuts directly to the new music with no fade effects.
+
+Finally, `play PLAYLIST priority NUMBER` will pause any currently playing music with a lower priority and start playing the higher priority music. If the paused playlist is selected again (immediately) after the high priority music stops playing, the paused music will resume, giving a much cleaner transition between long-lasting music (e.g. overworld music) and short-lasting music (e.g. fishing music). The default priority is `0`. *(Explicit priorities are only available from version 2.6.0 and up)*
+
+Of course, `instant` and `priority` can be used at the same time. Examples of the use of `play` can be seen below.
 
 ```
-play PLAYLIST;
-
 play [ ];                             // Play no music (with a fade-out effect)
 play some_playlist;                   // Play music from a named playlist (with fade-out and fade-in effects)
 play [ "Music1.mp3", "Music2.mp3" ];  // Play music from an unnamed playlist (with fade-out and fade-in effects)
 
 play instant combat_playlist;         // Play combat music instantly with no fade-out or fade-in effects.
+
+when ( conditition )
+    play fishing priority 1; // If "overworld" was playing before getting here, 
+                             // pause "overworld" and start playing "fishing" while "condition" holds.
+play overworld; // The music from "overworld" is resumed whenever "condition" no longer holds.
+
 ```
 
 #### The `when` command
@@ -110,10 +126,12 @@ when ( CONDITION )
 
 when ( @dead ) 
     play instant dead_music;
+
 when ( $boss ~~ "ender_dragon" ) 
     play instant ender_dragon;
+    
 when ( $areas[0].name == "Home" ) 
-    play instant ender_dragon;
+    play instant home_music;
 ```
 
 #### Blocks: `begin ... end`
@@ -126,30 +144,29 @@ begin
     when ( $boss ~~ "ender_dragon" ) 
         play instant ender_dragon;
     when ( $areas[0].name == "Home" ) 
-        play instant ender_dragon;
+        play instant home_music;
 
     play fallback_playlist;
 end
 ```
 
-#### The `interrupt when` command
-When a playlist is selected within an `interrupt when` command, the main (non-inperrupt) music is paused and the interrupt music will play. When the interrupt condition no longer holds, the main music will resume without restarting, giving a much cleaner transition between long-lasting music (e.g. day music) and short-lasting music (e.g. fishing music).
+#### The `interrupt` command
+The `interrupt` command increases the priority of all `play` commands inside it by `1`, but only if no explicit priority was given in the play command. Each nested `interrupt` increases the priority further by `1`. The default priority of playlists outside of interrupts is `0`. *(Nested interrupts are only allowed from version 2.6.0 and up. Before that, interrupts cannot be nested.)*
 
-In the below example, the day or night music will pause while the player is fishing, but will resume from where it stopped after the player stops fishing.
+Below is a recreation of the last example from the section about the `play` command, but where `interrupt` is used instead of an explicit priority.
 
 ```
 begin
     interrupt when ( @fishing ) 
-        play instant dead_music;
+        play fishing;
 
-    when ( @day ) play day;
-    play night;
+    play overworld;
 end
 ```
 
 
 #### The `let` command
-The `let` command allows storing a value in a variable for reuse later. Some game state takes more time to read than others, and if some game state is used in multiple `when` commands, it can improve performance to save the value in a variable.
+The `let` command allows storing a value in a variable for reuse later. Some game state takes more time to read than others, and if some game state is used in multiple `when` commands, it can improve performance to save the value in a variable. *(The `let` command is only available from version 2.5.0 and up.)*
 
 ```
 when ( @boss_fight )
@@ -176,7 +193,10 @@ The configuration supports many different types of value as shown in the table b
 | `float` | Decimal numbers | `0.42`, `80.5`, `undefined` |
 | `string` | Text | `"minecraft:overworld"`, `"Area name"`,  `undefined` |
 | `area` | Areas | `{ name="area", dimension="overworld", owner="player_id", isShared=true, isLocal=false }`, `undefined` |
-| `list<T>` | Lists of T-values | `[ "Area name 1", "Area name 2" ]`, `[ 42, 0, -1 ]`, `undefined` |
+| `list<T>` | Lists of T-values | `[ "Area name 1", "Area name 2" ]`, `undefined` |
+| `map<T1,T2>` | Maps from T1-values to T2-values | `{ "flag1": "value 1", "flag2": "value 2" }`, `undefined` |
+
+*(`list<T>` are only available from version 2.3.0 and up, `area` from version 2.5.0 and up, and `map<T1,T2>` from version 2.6.0 and up.)*
 
 The fields of area values such as `name` can be accessed using the field access notation: `area.name` or `$areas[0].name` when getting the area directly from the `$areas` property.
 
@@ -195,6 +215,8 @@ The table below lists all unary and binary operators in the configuration langua
 |                 | `<=`, `<`, `>`, `>=` | Comparison operators. | 
 |                 | `==`, `!=`, `~~`, `*~` | Equality operators. | 
 | Evaluated last  | `&&`, `\|\|` | Logical operators. |
+
+*(The following operators are only available from version 2.5.0 and up: `!`, `<=`, `>`, `>=`, `!=`, and `*~`)*
 
 The operators `!`, `&&`, and `||` are logical "negation", "and", and "or", respectively. Some examples are:
 
@@ -216,7 +238,7 @@ Finally, the operators `~~`, `*~` are string comparison operators. `A ~~ B` mean
 - `"hello world" ~~ "ello" = true`, `"hello world" ~~ "hey" = false`, `"hello world" ~~ undefined = undefined`.
 - `"hello world" *~ ".*world" = true`, `"aabbab" *~ "(a|b)*" = true`, `undefined *~ ".*" = undefined`.
 
-#### List indexers
+#### List and map indexers
 You can access the n'th element of a list using `list[n]` where the first element has index `0`. If there is no n'th element in some list, then `list[n] = undefined`. Also, if `list = undefined`, then `list[n] = undefined` for all n.
 
 ```
@@ -225,8 +247,16 @@ when ( $areas[0].name == "Home" && $areas[0].owner == $uuid )
     play home_music;
 ```
 
+Maps are essentially lists of (key, value) pairs where `map[key] == value` gives the value of some key in the map. The the only type currently used for keys and values is `string` and is used for the [flag system](Flags). Similar to lists, `map["non-existent key"] == undefined`. Below are some example uses of map indexers.
+```
+when ($flags["flag1"] == "value 1")
+    play special_music_1;
+```
+
 #### List quantifiers
 The `any NAME in LIST has CONDITION end` operator checks whether the `CONDITION` holds for `any` element which we call `NAME` in some `LIST` and has the value `true` if that is the case and `false` otherwise. Similarly, `all NAME in LIST has CONDITION end`) checks whether all elements satisfy the condition. If `LIST = undefined`, then the value of the quantifier is also `undefined`.
+
+*(Before version 2.5.0, the `has` was a `where`, i.e. `any NAME in LIST where CONDITION end`)*
 
 Some examples were shown earlier, but here it is again.
 
