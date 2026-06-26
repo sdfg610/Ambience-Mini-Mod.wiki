@@ -3,6 +3,8 @@ This page explains how to install and configure Ambience Mini with a pre-made mu
 
 
 ## Installation
+For a video-based guide: https://www.youtube.com/watch?v=Addpe8c0gQQ
+
 To get started, you'll need the **mod jar-file** and a **music pack** and place them into your minecraft client and/or server installation directory as shown in the code blocks below. Mod-configuration files are auto generated and for more information on how to configure the mod, see the next section.
 
 **The mod:** You install the mod by putting the mod jar-file in the `mods`-folder (on the server and/or client). Before version 2.2.0, the mod can only be installed on the client. From version 2.2.0 and onward, the mod can be installed on either or both the client and server (see the "Sidedness" section below for details).
@@ -14,6 +16,9 @@ To get started, you'll need the **mod jar-file** and a **music pack** and place 
 - [Sample music pack for Ambience Mini 2.3.x](https://mega.nz/file/i4ohyTQK#HF1XGDzyUp4t3DYgX_Zfdoyks24x-SBLsIMtcdNJFGg)
 - [Sample music pack for Ambience Mini 2.4.x](https://mega.nz/file/WlIxkRQR#2UUiAF2UqtqYWSAh2I0YCkKNzRrCAEBo3JiAYaGw6IY)
 - [Sample music pack for Ambience Mini 2.5.x-2.6.x](https://mega.nz/file/vh5lHZDJ#4-yEvqr-E2Hk-RtWGI5Rzte0ZgrkvzquSWVgr-FBdIU)
+- [Sample music pack for Ambience Mini 2.7.x](https://mega.nz/file/G9AWFKwR#lpIfhsebWTJB-lAeF1NBxgIB9JTvfnXm0MGXBqYJpU4)
+
+> **_NOTE:_** If you install the mod but no music pack, the normal Minecraft music will play.
 
 ### File and folder locations
 **Client-side:**

@@ -54,6 +54,8 @@ All events are boolean (true/false/undefined) values. Generally, there are only 
 | `@sleeping`        | $\geq$`2.0.0`      | Active while the player is sleeping in a bed or similar. | 
 | `@fishing`         | $\geq$`2.0.0`      | Active while the player has thrown a fishing hook into water. Will stay active for four seconds (configurable since 2.1.0) after reeling in the hook or until the player starts moving. | 
 | `@drowning`        | $\geq$`2.4.0`      | Active while the player has no air-bubbles left. Cannot be active in creative and spectator mode. | 
+| `@on_fire`         | $\geq$`2.7.0`      | Active while the player is on fire. | 
+| `@in_pweder_snow`  | $\geq$`2.7.0`      | Active while the player is inside powder snow. | 
 
 ### Mount-like events
 | Event              | Supported AM versions | Description |
@@ -85,7 +87,7 @@ If in doubt, see the [music packs](Music-packs) page about the meaning of "Types
 | `$biome_tags`         | $\geq$`2.3.0`      | `list<string>` | The list of all tags of the current biome. <br/>Example: `[ "minecraft:is_cold", "minecraft:is_snowy" ]`. | 
 | `$time`               | $\geq$`2.0.0`      | `int`   | The current time of day in the range `[0 ; 23999]`. <br/>Examples: `0` (when day starts), `13000` (when night starts). | 
 | `$cave_score`         | $\geq$`2.1.0`      | `float` | A decimal score between `-1.0` (outside or above ground) and `+1.0` (underground or in a cave) based on the surrounding types of blocks and lighting (natural and artificial). | 
-| `$skylight_potential` | $\geq$`2.4.0`      | `float` | The average, maximal possible skylight (assimung middle of the day) in the player's vicinity. Will be a decimal value between `0.0` and `15.0`. | 
+| `$skylight_potential` | $\geq$`2.4.0`      | `float` | The average, maximal possible skylight (assuming middle of the day) in the player's vicinity. Will be a decimal value between `0.0` and `15.0`. | 
 
 ### Location properties
 | Property           | Supported AM versions | Type | Description |
@@ -108,6 +110,7 @@ If in doubt, see the [music packs](Music-packs) page about the meaning of "Types
 | Property           | Supported AM versions | Type | Description |
 | ------------------ | ------------------ | ----------- | ----------- |
 | `$combatant_count` | $\geq$`2.2.0`      | `int` | The number of monsters currently fighting the player (more precise if mod is installed on server). | 
+| `$combatants`      | $\geq$`2.7.0`      | `list<combatant>` | The list of all mobs that the player is currently fighting. <br/>Example: `[ { type_id="minecraft:skeleton", health=10.0, max_health=20.0, health_percent=50.0 } , { type_id="minecraft:creeper", health=7.0, max_health=10.0, health_percent=70.0 } ]`. | 
 | `$boss`            | $\geq$`2.0.0`      | `string`         | The name of the (first) currently active boss (if any). <br/>Examples: `""`, `"ender_dragon"`, `"wither"`, `"raid"`.<br/>NOTE: Use the approximate string comparison operator (`~~`) when testing on the boss name since I extract it from the translation key used to show the name in the boss health bar and there is other content in the key apart from the boss name. | 
 | `$bosses`          | $\geq$`2.3.0`      | `list<string>` | The list of all currently active bosses. | 
 

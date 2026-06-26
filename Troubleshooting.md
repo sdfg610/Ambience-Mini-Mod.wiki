@@ -13,13 +13,13 @@ The first step to a successful mod-setup is to ensure that Ambience Mini outputs
 In case you are still having trouble getting the mod working, try taking a look at the list of issues below and see if these can be of help or write a message on the [Ambience Mini Discord server](https://discord.gg/gUuseDTpz5).
 
 
-## The logs say that Ambience Mini loaded successfully and there are no errors, but no music is playing (neither vanilla nor custom).
+## (Fixed since version 2.5.1) The logs say that Ambience Mini loaded successfully and there are no errors, but no music is playing (neither vanilla nor custom).
 Java might have selected the wrong audio card/device when playing the custom music. It might be sending the sound to your (unused) HDMI sound card instead of the sound card for your speakers or headphones. I've encountered this problem on a Linux computer, whereas Windows has worked out of the box.
 
 If on Linux, you might try to use `pavucontrol` to set your speaker/headphone device as the default (or fallback) device. This helps Java select the correct audio device.
 
 
-## Ambience Mini loads successfully, but keeps outputting errors saying "`Cannot obtain source audio line`" and won't play music (but might still play other sounds).
+## (Fixed since version 2.5.1) Ambience Mini loads successfully, but keeps outputting errors saying "`Cannot obtain source audio line`" and won't play music (but might still play other sounds).
 If on Linux, this is likely a problem with your sound configuration. I encountered this problem on Linux have have no idea how I fixed it, but I think I installed `pavucontrol`, set my speaker card as the default, and then restarted my computer. I did a lot of other things, but also undid them (I think). In any case, good luck.
 
 More details: Sound cards have one or more "subdevices" which applications can reserve in order to play sounds. However, when one application reserves a subdevice, other applications cannot. To fix this, there is something called a "(software) mixer" which takes audio input from multiple applications, combines/mixes these, and then plays the combined audio, thus circumventing the reservation problem. For some reason, Java might be reserving the physical sound card or subdevice rather than the "mixer" that is layered on top of this, thus clashing with the built-in sound system in Minecraft.
