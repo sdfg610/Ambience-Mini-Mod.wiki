@@ -32,6 +32,8 @@ The latest version can detect/read:
 
 *[Flag system](Flags):* With server support, players with operator privileges can define named variables with text/string values which can be used for music selection. You can also use command blocks to update these flags.
 
+*Vanilla music player:* You can re-enable the built-in music player in the music configuration in case you still want the normal Minecraft in certain cases.
+
 
 ## Assistance and error reporting
 If you need help with the mod, have feature requests, or encounter any bugs, feel free to write a message on the [Ambience Mini Discord server](https://discord.gg/gUuseDTpz5). Bugs/features can also be reported/requested on GitHub using the [issues page](https://github.com/sdfg610/Ambience-Mini-Mod/issues).
