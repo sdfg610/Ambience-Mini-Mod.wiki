@@ -16,7 +16,7 @@ To get started, you'll need the **mod jar-file** and a **music pack** and place 
 - [Sample music pack for Ambience Mini 2.3.x](https://mega.nz/file/i4ohyTQK#HF1XGDzyUp4t3DYgX_Zfdoyks24x-SBLsIMtcdNJFGg)
 - [Sample music pack for Ambience Mini 2.4.x](https://mega.nz/file/WlIxkRQR#2UUiAF2UqtqYWSAh2I0YCkKNzRrCAEBo3JiAYaGw6IY)
 - [Sample music pack for Ambience Mini 2.5.x-2.6.x](https://mega.nz/file/vh5lHZDJ#4-yEvqr-E2Hk-RtWGI5Rzte0ZgrkvzquSWVgr-FBdIU)
-- [Sample music pack for Ambience Mini 2.7.x](https://mega.nz/file/G9AWFKwR#lpIfhsebWTJB-lAeF1NBxgIB9JTvfnXm0MGXBqYJpU4)
+- [Sample music pack for Ambience Mini 2.7.x](https://mega.nz/file/vo5ADI5J#v256s72hNE8s-jM2Ku1kF2x9avllZk9mTmar-L8TyZ4)
 
 > **_NOTE:_** If you install the mod but no music pack, the normal Minecraft music will play.
 
