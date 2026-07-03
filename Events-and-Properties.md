@@ -70,7 +70,9 @@ All events are boolean (true/false/undefined) values. Generally, there are only 
 ### Combat events
 | Event              | Supported AM versions | Description |
 | ------------------ | ------------------ | ----------- |
-| `@in_combat`       | $\geq$`2.2.0`      | Active while fighting any mob that is hostile to the player (more precise if mod is installed on server). | 
+| `@is_targeted`       | $\geq$`2.7.1`      | **Requires server support!** Active while any mob is targeting the player. | 
+| `@is_fighting`       | $\geq$`2.7.1`      | **More accurate with server support!** Active while fighting any mob that is hostile to the player. | 
+| `@in_combat`       | $\geq$`2.2.0`      | **More accurate with server support!** Active while in combat, which is determined by a combination of "targeting" (if available) and "figting" mobs.  | 
 | `@boss_fight`      | $\geq$`2.0.0`      | Active while fighting any boss (ender dragon, the wither, a raid, etc.), which is when a big health-bar is visible at the top of the screen. | 
 | `@warden_nearby`   | $\geq$`2.5.0`      | Active while a warden is within two chunks (32 blocks) of the player. | 
 
@@ -86,7 +88,7 @@ If in doubt, see the [music packs](Music-packs) page about the meaning of "Types
 | `$biome`              | $\geq$`2.0.0`      | `string`       | The name/id of the player's current biome. Can also be found in the F3-menu as shown in the image below. <br/>Examples: `minecraft:forest`, `minecraft:plains` . | 
 | `$biome_tags`         | $\geq$`2.3.0`      | `list<string>` | The list of all tags of the current biome. <br/>Example: `[ "minecraft:is_cold", "minecraft:is_snowy" ]`. | 
 | `$time`               | $\geq$`2.0.0`      | `int`   | The current time of day in the range `[0 ; 23999]`. <br/>Examples: `0` (when day starts), `13000` (when night starts). | 
-| `$cave_score`         | $\geq$`2.1.0`      | `float` | A decimal score between `-1.0` (outside or above ground) and `+1.0` (underground or in a cave) based on the surrounding types of blocks and lighting (natural and artificial). | 
+| `$cave_score`         | $\geq$`2.1.0`      | `float` | A decimal score between `-1.0` (outside or above ground) and `+1.0` (underground or in a cave) based on the surrounding types of blocks and lighting (natural and artificial). `$cave_score >= 0.45` is a good threshold in my experience. | 
 | `$skylight_potential` | $\geq$`2.4.0`      | `float` | The average, maximal possible skylight (assuming middle of the day) in the player's vicinity. Will be a decimal value between `0.0` and `15.0`. | 
 
 ### Location properties
@@ -110,7 +112,7 @@ If in doubt, see the [music packs](Music-packs) page about the meaning of "Types
 | Property           | Supported AM versions | Type | Description |
 | ------------------ | ------------------ | ----------- | ----------- |
 | `$combatant_count` | $\geq$`2.2.0`      | `int` | The number of monsters currently fighting the player (more precise if mod is installed on server). | 
-| `$combatants`      | $\geq$`2.7.0`      | `list<combatant>` | The list of all mobs that the player is currently fighting. <br/>Example: `[ { type_id="minecraft:skeleton", health=10.0, max_health=20.0, health_percent=50.0 } , { type_id="minecraft:creeper", health=7.0, max_health=10.0, health_percent=70.0 } ]`. | 
+| `$combatants`      | $\geq$`2.7.0`      | `list<combatant>` | The list of all mobs that the player is currently fighting. <br/>Example: `[ { type_id="minecraft:skeleton", health=10.0, max_health=20.0, health_percent=50.0, targeting_player=true, fighting_player=true } ]`. | 
 | `$boss`            | $\geq$`2.0.0`      | `string`         | The name of the (first) currently active boss (if any). <br/>Examples: `""`, `"ender_dragon"`, `"wither"`, `"raid"`.<br/>NOTE: Use the approximate string comparison operator (`~~`) when testing on the boss name since I extract it from the translation key used to show the name in the boss health bar and there is other content in the key apart from the boss name. | 
 | `$bosses`          | $\geq$`2.3.0`      | `list<string>` | The list of all currently active bosses. | 
 
@@ -124,6 +126,3 @@ If in doubt, see the [music packs](Music-packs) page about the meaning of "Types
 **Image showing where to find dimension and biome ID:**
 
 <img width="250" height="209" alt="Image showing where to find dimension and biome ID" src="https://github.com/user-attachments/assets/2f0762a3-de57-42d2-a4c7-8e43aef3ac9b" />
-
-
-

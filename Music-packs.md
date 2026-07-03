@@ -233,10 +233,11 @@ The configuration language supports many different types of value as shown in th
 | `float` | Decimal numbers | `0.42`, `80.5`, `undefined` | $\geq$`2.0.0` |
 | `string` | Text | `"minecraft:overworld"`, `"Area name"`,  `undefined` | $\geq$`2.0.0` |
 | `area` | [Areas](Areas) | `{ name="area", dimension="overworld", owner="player_id", isShared=true, isLocal=false }`, `undefined` | $\geq$`2.5.0` |
-| `combatant` | Mob-info | `{ type_id="minecraft:skeleton", health=10.0, max_health=20.0, health_percent=50.0 }`, `undefined` | $\geq$`2.7.0` |
+| `combatant` | Mob-info | `{ type_id="minecraft:skeleton", health=10.0, max_health=20.0, health_percent=50.0, targeting_player=true, fighting_player=false }`, `undefined` | $\geq$`2.7.0` |
 | `list<T>` | Lists of T-values | `[ "Area name 1", "Area name 2" ]`, `undefined` | $\geq$`2.3.0` |
 | `map<T1,T2>` | Maps from T1-values to T2-values | `{ "flag1": "value 1", "flag2": "value 2" }`, `undefined` | $\geq$`2.6.0` |
 
+> **_Note:_** The fields `combatant.targeting_player` and `combatant.fighting_player` are only available from version `2.7.1` and up. See below for more information about fields.
 
 #### 3.3.2 Events and properties
 The mod reads game state through *events* starting with `@` (e.g. `@main_menu`) and *properties* starting with `$` (e.g. `$bosses`). You can find the full list on the [events and properties](Events-and-Properties) page, but long story short, the values of events are always of type `bool`, whereas properties are of types other than `bool`. (This separation is for historical reasons.)
