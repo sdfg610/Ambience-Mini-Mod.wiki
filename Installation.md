@@ -45,7 +45,7 @@ To get started, you'll need the **mod jar-file** and a **music pack** and place 
 If Ambience Mini is installed on both the server and client, all features described on this wiki will be enabled. Clients without the mod can still join servers with the mod installed, but will not be able to use any of the Ambience Mini features.
 
 When installed on the client only:
-- Combat tracking will be slightly less precise.
+- Combat tracking will be much less precise in 1.18.2 and 1.19.2, but only slightly less precise in later versions.
 - Structure detection (e.g. strongholds) will be disabled.
 - Sharing (i.e. server-side storage) of areas will be disabled.
 - The flag system will be disabled and the `$flags` property will always have the value `undefined`.
